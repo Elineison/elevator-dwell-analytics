@@ -1,5 +1,44 @@
 # Elevator Dwell Analytics
 
+## English — technical overview
+
+A compact Python/FastAPI portfolio demo of **stateful event processing for elevator occupancy**. It models the analytics service downstream of a video worker rather than decoding a live camera stream or running a detection model itself.
+
+### What this demonstrates
+
+- Pydantic-validated detection inputs with track ID, confidence, bounding box and observed duration.
+- Per-camera and per-track runtime, configurable dwell threshold, cooldown and duplicate-alert prevention.
+- A paused-counter flag and a structured synthetic integration payload for an alert service.
+- Frame-age health checks and a read-only view of operational events.
+
+```mermaid
+flowchart LR
+    A[Synthetic detection payload] --> B[FastAPI ingestion]
+    B --> C[Per-camera track state]
+    C --> D{Dwell threshold and alert rules}
+    D -->|Eligible| E[In-memory event list]
+    C --> F[Runtime and health endpoints]
+    E --> G[Example integration payload]
+```
+
+**Scope and limitations:** the upstream worker provides detection duration; this service does not run YOLO/OpenCV, perform live tracking or calculate polygon membership. The ROI and forbidden-zone coordinates are exposed as configuration. Runtime and events are held in memory, so this is a demonstration rather than a durable production deployment.
+
+### Try the demo
+
+Follow the installation commands below, then open [local API documentation](http://127.0.0.1:8011/docs), trigger the synthetic demo endpoint and inspect the event list:
+
+```bash
+curl -X POST http://127.0.0.1:8011/api/demo/elevator-dwell
+curl http://127.0.0.1:8011/api/events
+curl http://127.0.0.1:8011/api/system/health
+```
+
+Related: [AVM video analytics MVP](https://github.com/Elineison/portfolio-vms-analytics-demo) · [VMS health dashboard](https://github.com/Elineison/vms-ops-health-dashboard) · [Engineering portfolio](https://elineison.github.io/)
+
+---
+
+## Português — documentação técnica
+
 Módulo FastAPI que representa a análise de permanência em câmeras de elevador dentro de uma operação VMS integrada.
 
 ## O Que Significa VMS Aqui
