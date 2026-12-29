@@ -91,3 +91,16 @@ curl http://127.0.0.1:8011/api/system/health
 ## Escopo Público
 
 Este repositório usa dados sintéticos. Não inclui IPs reais, nomes de clientes, gravações, SDKs proprietários, credenciais, URLs de alerta ou regras internas de produção.
+
+## Engineering verification / Verificação técnica
+
+Run from the repository root in a Python 3.12 virtual environment (execute na raiz do repositório):
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+```
+
+Tests use synthetic inputs and do not require production credentials, external camera feeds or model downloads. / Os testes utilizam entradas sintéticas, sem credenciais de produção, câmeras externas ou download de modelos.
+
+[Architecture decision record / Decisão de arquitetura (ADR)](docs/adr/0001-public-demo-boundaries.md)
